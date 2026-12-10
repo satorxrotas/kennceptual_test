@@ -170,6 +170,38 @@
   }
   @keyframes pulse-line{ 0%,100%{opacity:.25;} 50%{opacity:.9;} }
 
+  /* ---------- hero grid (3-column staggered reveal) ---------- */
+  .hero-grid{
+    position:relative;
+    height:92vh; min-height:620px;
+    display:flex;
+    align-items:stretch;
+    overflow:hidden;
+  }
+  .hero-grid::after{
+    content:'';
+    position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(11,10,8,0.05) 0%, rgba(11,10,8,0.0) 35%, rgba(11,10,8,0.72) 100%);
+    pointer-events:none;
+  }
+  .hero-col{
+    position:relative;
+    flex:1 1 0;
+    height:100%;
+    overflow:hidden;
+    background:var(--ink);
+  }
+  .hero-col-track{ position:relative; width:100%; height:100%; }
+  .hero-grid-img{
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; object-position:50% 50%;
+    transition: transform 900ms cubic-bezier(.65,0,.35,1);
+    will-change: transform;
+  }
+  .hero-grid-img.is-leaving{ transform: translateY(104%); }
+  .hero-grid .hero-content{ position:absolute; left:0; right:0; bottom:0; z-index:2; }
+  .hero-grid .scroll-cue{ z-index:2; }
+
   /* ---------- section shell ---------- */
   section{ padding:120px 32px; }
 
@@ -537,6 +569,7 @@
     .craft-grid{ grid-template-columns:1fr; gap:44px; }
     .hero-content{ flex-direction:column; align-items:flex-start; }
     .hero-meta{ text-align:left; }
+    .hero-grid{ height:78vh; min-height:480px; }
     .ethos-grid{ grid-template-columns:1fr; }
     .ethos-card{ border-right:none; border-bottom:1px solid var(--line); padding:32px 0; }
     .ethos-card:nth-child(2){ padding-left:0; }
@@ -572,6 +605,9 @@
   </nav>
 </header>
 
+<!-- ARCHIVED HERO (video) — kept for later use, not rendered while commented out.
+     To restore: remove this comment wrapper and the comment wrapper around the
+     new "hero-grid" section below.
 <section class="hero" style="padding:0;">
   <video id="heroVideo" autoplay muted loop playsinline preload="auto"
     poster="hero-video-hat-poster.jpg"
@@ -579,6 +615,25 @@
     <source src="hero-video-hat.mp4" type="video/mp4">
   </video>
   <img id="heroFallback" src="hero-belt.jpg" alt="Kennceptual leopard calf hair belt, hand cut with black hardware" style="display:none;">
+  <div class="scroll-cue">Scroll</div>
+  <div class="hero-content">
+    <div>
+      <span class="eyebrow">Drop 001 — Limited Run</span>
+      <h1>The<br>Capsule.</h1>
+    </div>
+    <div class="hero-meta">
+      Genuine Leather &amp; Exotic Skins<br>
+      Hand Cut — Made To Order<br>
+      Numbered, Limited Pieces
+    </div>
+  </div>
+</section>
+-->
+
+<section class="hero-grid" id="heroGrid" style="padding:0;">
+  <div class="hero-col" data-images='[{"src":"hero-grid-col1-duo-full.jpg","alt":"Kennceptual campaign, two models in capsule pieces including the camo KC Militia Hat and the sueded crocodile vest"}]'></div>
+  <div class="hero-col" data-images='[{"src":"hero-grid-col2-recline-croc-cap.jpg","alt":"Kennceptual campaign, model reclining in a crocodile KC Militia Hat and red crocodile pants"}]'></div>
+  <div class="hero-col" data-images='[{"src":"hero-grid-col3-duo-close.jpg","alt":"Kennceptual campaign, close crop of two models in capsule pieces"}]'></div>
   <div class="scroll-cue">Scroll</div>
   <div class="hero-content">
     <div>
@@ -1327,6 +1382,67 @@
 
     const playPromise = heroVideo.play();
     if(playPromise !== undefined) playPromise.catch(showFallback);
+  })();
+
+  // ---------- hero grid: 3-column stacked photos, each column slides its
+  // top photo down out of frame (staggered per column) to reveal the next
+  // photo underneath. A column with only one photo stays static until a
+  // second photo is added to its data-images array. ----------
+  (function(){
+    const cols = document.querySelectorAll('#heroGrid .hero-col');
+    if(!cols.length) return;
+
+    cols.forEach((col, colIndex) => {
+      let images;
+      try{ images = JSON.parse(col.getAttribute('data-images') || '[]'); }
+      catch(e){ images = []; }
+      if(!images.length) return;
+
+      const track = document.createElement('div');
+      track.className = 'hero-col-track';
+      col.appendChild(track);
+
+      const imgEls = images.map(im => {
+        const el = document.createElement('img');
+        el.className = 'hero-grid-img';
+        el.src = im.src;
+        el.alt = im.alt || '';
+        track.appendChild(el);
+        return el;
+      });
+
+      if(imgEls.length < 2){
+        imgEls[0].style.zIndex = 1;
+        return; // nothing to rotate to yet — stays put
+      }
+
+      let order = imgEls.map((_, i) => i); // front-to-back stacking order
+      function applyZ(){
+        order.forEach((idx, pos) => { imgEls[idx].style.zIndex = order.length - pos; });
+      }
+      applyZ();
+
+      function advance(){
+        const frontEl = imgEls[order[0]];
+        frontEl.classList.add('is-leaving');
+        frontEl.addEventListener('transitionend', function handler(){
+          frontEl.removeEventListener('transitionend', handler);
+          frontEl.style.transition = 'none';
+          frontEl.classList.remove('is-leaving');
+          void frontEl.offsetWidth; // force reflow so the reset isn't animated
+          frontEl.style.transition = '';
+          order.push(order.shift());
+          applyZ();
+        }, { once:true });
+      }
+
+      const cycleMs = 4200;
+      const staggerMs = colIndex * 700;
+      setTimeout(() => {
+        advance();
+        setInterval(advance, cycleMs);
+      }, staggerMs + 1800);
+    });
   })();
 
   // ---------- image slider ----------
