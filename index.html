@@ -274,7 +274,10 @@
     writing-mode:vertical-rl; transform:rotate(180deg);
     box-shadow:0 6px 16px rgba(0,0,0,0.35);
   }
-  .spotlight.sold-out .price-row .hw-btn{ position:relative; }
+  .spotlight.sold-out .price-row .hw-btn{ position:relative; cursor:not-allowed; }
+  .spotlight.sold-out .price-row .hw-btn:hover{
+    background:#b0211c; color:#f5efe6; border-color:#b0211c;
+  }
   .spotlight.sold-out .price-row .hw-btn::after{
     content:'';
     position:absolute; inset:0;
@@ -1481,6 +1484,14 @@
       }, staggerMs + 1800);
     });
   })();
+
+  // ---------- sold-out CTAs: keep hover styling, block the actual click ----------
+  document.querySelectorAll('.spotlight.sold-out .price-row .hw-btn').forEach(btn=>{
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+    });
+  });
 
   // ---------- image slider ----------
   function buildSlider(media, images, onChange){
