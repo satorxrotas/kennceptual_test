@@ -260,6 +260,20 @@
     opacity:0; transition:opacity .2s ease, background .2s ease;
   }
   .spotlight-media.slider:hover .slider-arrow{ opacity:1; }
+
+  /* ---------- sold out tab ---------- */
+  .spotlight.sold-out .spotlight-media::after{
+    content:''; position:absolute; inset:0; z-index:3;
+    background:rgba(11,10,8,0.38); pointer-events:none;
+  }
+  .sold-out-tab{
+    position:absolute; top:28px; left:0; z-index:5;
+    background:#b0211c; color:#f5efe6;
+    padding:14px 10px; font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:3px; text-transform:uppercase;
+    writing-mode:vertical-rl; transform:rotate(180deg);
+    box-shadow:0 6px 16px rgba(0,0,0,0.35);
+  }
   .slider-arrow:hover{ background:rgba(11,10,8,0.65); }
   .slider-arrow.prev{ left:14px; }
   .slider-arrow.next{ right:14px; }
@@ -759,8 +773,9 @@
     </div>
   </div>
 
-  <div class="spotlight">
+  <div class="spotlight sold-out">
     <div class="spotlight-media slider" data-images='[{"src":"hat-militia-camo-angle.jpg","alt":"KC Militia hat in camouflage hair calf, angled view"},{"src":"hat-militia-camo-side.jpg","alt":"KC Militia hat in camouflage hair calf, side view"},{"src":"hat-militia-camo-group.jpg","alt":"Three KC Militia hats in camouflage hair calf, grouped"}]'>
+      <div class="sold-out-tab">Sold Out</div>
       <img src="hat-militia-camo-angle.jpg" alt="KC Militia hat in camouflage hair calf, angled view" class="active">
     </div>
     <div class="spotlight-copy">
@@ -781,8 +796,9 @@
     </div>
   </div>
 
-  <div class="spotlight spotlight-alt">
+  <div class="spotlight spotlight-alt sold-out">
     <div class="spotlight-media slider" data-images='[{"src":"belt-camo-emboss-detail.jpg","alt":"Kennceptual embossed logo detail on camouflage hair calf belt lining"},{"src":"belt-camo-olive.jpg","alt":"Camouflage hair calf belt in olive, buckle detail","colorway":"olive"},{"src":"belt-camo-sand.jpg","alt":"Camouflage hair calf belt in sand, coiled view","colorway":"sand"}]'>
+      <div class="sold-out-tab">Sold Out</div>
       <img src="belt-camo-emboss-detail.jpg" alt="Kennceptual embossed logo detail on camouflage hair calf belt lining" class="active">
     </div>
     <div class="spotlight-copy">
@@ -818,8 +834,9 @@
     </div>
   </div>
 
-  <div class="spotlight">
+  <div class="spotlight sold-out">
     <div class="spotlight-media slider" data-images='[{"src":"belt-croctober-lineup.jpg","alt":"Line of Croc Tober deep red crocodile belts with wrapped buckles"},{"src":"belt-croctober-workshop.jpg","alt":"Croc Tober deep red crocodile belt, coiled, with embossed Kennceptual lining"}]'>
+      <div class="sold-out-tab">Sold Out</div>
       <img src="belt-croctober-lineup.jpg" alt="Line of Croc Tober deep red crocodile belts with wrapped buckles" class="active">
     </div>
     <div class="spotlight-copy">
@@ -871,8 +888,9 @@
     </div>
   </div>
 
-  <div class="spotlight">
+  <div class="spotlight sold-out">
     <div class="spotlight-media slider" data-images='[{"src":"hat-militia-purple-pony-front.jpg","alt":"KC Militia hat in purple pony hair, front view"},{"src":"hat-militia-purple-pony-side.jpg","alt":"KC Militia hat in purple pony hair, side view"}]'>
+      <div class="sold-out-tab">Sold Out</div>
       <img src="hat-militia-purple-pony-front.jpg" alt="KC Militia hat in purple pony hair, front view" class="active">
     </div>
     <div class="spotlight-copy">
@@ -892,8 +910,9 @@
       </div>
     </div>
   </div>
-  <div class="spotlight spotlight-alt">
+  <div class="spotlight spotlight-alt sold-out">
     <div class="spotlight-media slider" data-images='[{"src":"belt-croc-multi.jpg","alt":"Croc Series Belt, all three colorways stacked together"},{"src":"belt-croc-aqua.jpg","alt":"Croc Series Belt in Aqua crocodile","colorway":"aqua"},{"src":"belt-croc-navy.jpg","alt":"Croc Series Belt in Dark Berry Blue crocodile","colorway":"navy"},{"src":"belt-croc-orange.jpg","alt":"Croc Series Belt in Tangerine crocodile, detail","colorway":"orange"}]'>
+      <div class="sold-out-tab">Sold Out</div>
       <img src="belt-croc-multi.jpg" alt="Croc Series Belt, all three colorways stacked together" class="active">
     </div>
     <div class="spotlight-copy">
@@ -960,8 +979,9 @@
     </div>
   </div>
 
-  <div class="spotlight spotlight-alt">
+  <div class="spotlight spotlight-alt sold-out">
     <div class="spotlight-media slider" data-images='[{"src":"belt-coil.jpg","alt":"Coiled leopard calf hair belt showing buckles and stitching","colorway":"leopard"},{"src":"belt-laydown.jpg","alt":"Kennceptual leopard calf hair belt, laid out full length","colorway":"leopard"},{"src":"belt-pink-coil.jpg","alt":"Coiled pink croc-embossed belt showing buckles and stitching","colorway":"pink"},{"src":"belt-pink-buckle.jpg","alt":"Detail of pink croc-embossed belt buckle","colorway":"pink"}]'>
+      <div class="sold-out-tab">Sold Out</div>
       <img src="belt-coil.jpg" alt="Coiled leopard calf hair belt showing buckles and stitching" class="active">
     </div>
     <div class="spotlight-copy">
@@ -1006,8 +1026,9 @@
     </div>
   </div>
 
-  <div class="spotlight">
+  <div class="spotlight sold-out">
     <div class="spotlight-media slider" data-images='[{"src":"pants-yoke-back.jpg","alt":"Back view of calf skin workman leather pants showing goat suede yoke and patch pockets"},{"src":"pants-yoke-front.jpg","alt":"Front view of calf skin workman leather pants"}]'>
+      <div class="sold-out-tab">Sold Out</div>
       <img src="pants-yoke-back.jpg" alt="Back view of calf skin workman leather pants showing goat suede yoke and patch pockets" class="active">
     </div>
     <div class="spotlight-copy">
@@ -1041,8 +1062,9 @@
     </div>
   </div>
 
-  <div class="spotlight spotlight-alt">
+  <div class="spotlight spotlight-alt sold-out">
     <div class="spotlight-media slider" data-images='[{"src":"hoody-front.jpg","alt":"Kenn calfskin leather hoody, genuine top grain leather, front view"},{"src":"hoody-hood.jpg","alt":"Detail of hood construction and stitching on Kenn calfskin leather hoody"},{"src":"hoody-back.jpg","alt":"Back view of Kenn calfskin leather hoody"}]'>
+      <div class="sold-out-tab">Sold Out</div>
       <img src="hoody-front.jpg" alt="Kenn calfskin leather hoody, genuine top grain leather, front view" class="active">
     </div>
     <div class="spotlight-copy">
@@ -1073,8 +1095,9 @@
     </div>
   </div>
 
-  <div class="spotlight">
+  <div class="spotlight sold-out">
     <div class="spotlight-media slider" data-images='[{"src":"jacket-front.jpg","alt":"Nana Kwame Noir jacket, black calfskin leather with silver YKK zip, front view"},{"src":"jacket-back.jpg","alt":"Back view of Nana Kwame Noir jacket in black calfskin"}]'>
+      <div class="sold-out-tab">Sold Out</div>
       <img src="jacket-front.jpg" alt="Nana Kwame Noir jacket, black calfskin leather with silver YKK zip, front view" class="active">
     </div>
     <div class="spotlight-copy">
@@ -1105,8 +1128,9 @@
     </div>
   </div>
 
-  <div class="spotlight spotlight-alt">
+  <div class="spotlight spotlight-alt sold-out">
     <div class="spotlight-media slider" data-images='[{"src":"crocodile-hat-angle.jpg","alt":"KC Crocodile baseball hat in ice blue, genuine crocodile leather, angled view"},{"src":"crocodile-hat-profile-left.jpg","alt":"KC Crocodile hat, left profile view"},{"src":"crocodile-hat-profile-right.jpg","alt":"KC Crocodile hat, right profile view"},{"src":"crocodile-hat-back.jpg","alt":"KC Crocodile hat, back view showing strap"},{"src":"crocodile-hat-top.jpg","alt":"KC Crocodile hat, top-down view"}]'>
+      <div class="sold-out-tab">Sold Out</div>
       <img src="crocodile-hat-angle.jpg" alt="KC Crocodile baseball hat in ice blue, genuine crocodile leather, angled view" class="active">
     </div>
     <div class="spotlight-copy">
@@ -1127,8 +1151,9 @@
     </div>
   </div>
 
-  <div class="spotlight">
+  <div class="spotlight sold-out">
     <div class="spotlight-media slider" data-images='[{"src":"vest-python-front.jpg","alt":"V2 python vest, chocolate colorway, front view","colorway":"chocolate"},{"src":"vest-python-back.jpg","alt":"V2 python vest, chocolate colorway, back view","colorway":"chocolate"},{"src":"vest-bordeaux-front.jpg","alt":"V2 python vest, bordeaux colorway, front view","colorway":"bordeaux"},{"src":"vest-bordeaux-back.jpg","alt":"V2 python vest, bordeaux colorway, back view","colorway":"bordeaux"}]'>
+      <div class="sold-out-tab">Sold Out</div>
       <img src="vest-python-front.jpg" alt="V2 python vest, chocolate colorway, front view" class="active">
     </div>
     <div class="spotlight-copy">
@@ -1156,8 +1181,9 @@
     </div>
   </div>
 
-  <div class="spotlight spotlight-alt">
+  <div class="spotlight spotlight-alt sold-out">
     <div class="spotlight-media slider" data-images='[{"src":"shorts-cargo-front.jpg","alt":"Mint chocolate chip leather cargo shorts in calf skin, front view","colorway":"mint"},{"src":"shorts-cargo-back.jpg","alt":"Mint chocolate chip leather cargo shorts in calf skin, back view","colorway":"mint"},{"src":"shorts-cargo-berry-front.jpg","alt":"Berry leather cargo shorts with navy waistband, front view","colorway":"berry"},{"src":"shorts-cargo-berry-back.jpg","alt":"Berry leather cargo shorts with navy waistband, back view","colorway":"berry"}]'>
+      <div class="sold-out-tab">Sold Out</div>
       <img src="shorts-cargo-front.jpg" alt="Mint chocolate chip leather cargo shorts in calf skin, front view" class="active">
     </div>
     <div class="spotlight-copy">
@@ -1510,7 +1536,9 @@
       colorSwatches.forEach(s=> s.classList.toggle('active', s.getAttribute('data-colorway') === im.colorway));
     }
 
+    const soldOutTab = media.querySelector('.sold-out-tab');
     buildSlider(media, images, syncSwatches);
+    if(soldOutTab) media.appendChild(soldOutTab);
 
     // swatch -> slider: jump to that colorway's first photo (and update the CTA link if this colorway has one)
     const ctaLink = copy ? copy.querySelector('.price-row a.hw-btn') : null;
